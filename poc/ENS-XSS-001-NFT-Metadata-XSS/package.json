@@ -1,0 +1,15 @@
+{
+  "name": "ens-xss-poc",
+  "version": "1.0.0",
+  "description": "PoC: Stored XSS via NFT Metadata SVG Avatar in ENS Metadata Service",
+  "type": "module",
+  "scripts": {
+    "start": "node local-ens-metadata/server.mjs",
+    "exploit": "node exploit-server/serve.mjs",
+    "test": "node exploit-server/serve.mjs & sleep 2 && curl -s http://localhost:31337/malicious-avatar.svg | head -5 && kill %1 2>/dev/null; echo 'Setup complete! See README.md for full instructions'"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}
